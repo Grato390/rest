@@ -1,0 +1,102 @@
+@AlumnosAPI_HostAddress = http://localhost:5209
+
+### 🏠 PÁGINA PRINCIPAL - Swagger UI
+# Ve a: {{AlumnosAPI_HostAddress}}/swagger
+
+### 📚 OBTENER TODAS LAS MATERIAS (Ya cargadas automáticamente)
+GET {{AlumnosAPI_HostAddress}}/api/Materias
+Accept: application/json
+
+### 👨‍🎓 OBTENER TODOS LOS ALUMNOS (Ya cargados automáticamente)
+GET {{AlumnosAPI_HostAddress}}/api/Alumnos
+Accept: application/json
+
+### 🔍 OBTENER ALUMNOS DE PROGRAMACIÓN I (Materia 1)
+GET {{AlumnosAPI_HostAddress}}/api/Materias/1/alumnos
+Accept: application/json
+
+### 🔍 OBTENER ALUMNOS DE BASE DE DATOS (Materia 2)
+GET {{AlumnosAPI_HostAddress}}/api/Materias/2/alumnos
+Accept: application/json
+
+### 🔍 OBTENER ALUMNOS DE DESARROLLO WEB (Materia 3)
+GET {{AlumnosAPI_HostAddress}}/api/Materias/3/alumnos
+Accept: application/json
+
+### 🔍 OBTENER ALUMNOS DE MATEMÁTICAS DISCRETAS (Materia 4)
+GET {{AlumnosAPI_HostAddress}}/api/Materias/4/alumnos
+Accept: application/json
+
+### 🔍 OBTENER ALUMNOS DE ALGORITMOS (Materia 5)
+GET {{AlumnosAPI_HostAddress}}/api/Materias/5/alumnos
+Accept: application/json
+
+### 🔍 OBTENER ALUMNOS DE INGENIERÍA DE SOFTWARE (Materia 6)
+GET {{AlumnosAPI_HostAddress}}/api/Materias/6/alumnos
+Accept: application/json
+
+### 🔍 OBTENER ALUMNOS DE REDES (Materia 7)
+GET {{AlumnosAPI_HostAddress}}/api/Materias/7/alumnos
+Accept: application/json
+
+### 🔍 OBTENER ALUMNOS DE INTELIGENCIA ARTIFICIAL (Materia 8)
+GET {{AlumnosAPI_HostAddress}}/api/Materias/8/alumnos
+Accept: application/json
+
+### 🔍 OBTENER UN ALUMNO ESPECÍFICO (Juan Pérez)
+GET {{AlumnosAPI_HostAddress}}/api/Alumnos/1
+Accept: application/json
+
+### 🔍 OBTENER UNA MATERIA ESPECÍFICA
+GET {{AlumnosAPI_HostAddress}}/api/Materias/1
+Accept: application/json
+
+### ➕ CREAR NUEVA MATERIA
+POST {{AlumnosAPI_HostAddress}}/api/Materias
+Content-Type: application/json
+
+{
+  "nombre": "Ciberseguridad",
+  "descripcion": "Fundamentos de seguridad informática",
+  "codigo": "CS401",
+  "creditos": 4,
+  "profesor": "Dr. Pedro Ramírez",
+  "activa": true
+}
+
+### ➕ CREAR NUEVO ALUMNO
+POST {{AlumnosAPI_HostAddress}}/api/Alumnos
+Content-Type: application/json
+
+{
+  "nombre": "Pedro",
+  "apellido": "García",
+  "email": "pedro.garcia@universidad.edu",
+  "edad": 22,
+  "telefono": "555-9999",
+  "fechaInscripcion": "2025-09-29T00:00:00",
+  "activo": true,
+  "materiaId": 1
+}
+
+### ✏️ ACTUALIZAR UN ALUMNO
+PUT {{AlumnosAPI_HostAddress}}/api/Alumnos/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "nombre": "Juan Carlos",
+  "apellido": "Pérez González",
+  "email": "juan.perez@universidad.edu",
+  "edad": 21,
+  "telefono": "555-0101",
+  "fechaInscripcion": "2025-08-30T00:00:00",
+  "activo": true,
+  "materiaId": 1
+}
+
+### 🗑️ ELIMINAR UN ALUMNO
+DELETE {{AlumnosAPI_HostAddress}}/api/Alumnos/1
+Accept: application/json
+
+###

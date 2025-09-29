@@ -7,16 +7,16 @@ namespace ProductosAPI.Data
     {
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
-        public DbSet<Producto> Producto { get; set; }
-        public DbSet<Categoria> Categorias { get; set; }
+        public DbSet<Alumno> Alumnos { get; set; }
+        public DbSet<Materia> Materias { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // Configurar la relación entre Producto y Categoria
-            modelBuilder.Entity<Producto>()
-                .HasOne(p => p.Categoria)
-                .WithMany(c => c.Productos)
-                .HasForeignKey(p => p.CategoriaId)
+            // Configurar la relación entre Alumno y Materia
+            modelBuilder.Entity<Alumno>()
+                .HasOne(a => a.Materia)
+                .WithMany(m => m.Alumnos)
+                .HasForeignKey(a => a.MateriaId)
                 .OnDelete(DeleteBehavior.Restrict);
 
             base.OnModelCreating(modelBuilder);

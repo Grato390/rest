@@ -7,67 +7,67 @@ namespace ProductosAPI.Controllers
 {
     [Route("api/[Controller]")]
     [ApiController]
-    public class CategoriaController : ControllerBase
+    public class MateriasController : ControllerBase
     {
         private readonly AppDbContext _context;
 
-        public CategoriaController(AppDbContext context)
+        public MateriasController(AppDbContext context)
         {
             _context = context;
         }
 
-        // GET api/categoria
+        // GET api/materias
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Categoria>>> GetCategorias()
+        public async Task<ActionResult<IEnumerable<Materia>>> GetMaterias()
         {
-            return await _context.Categorias.ToListAsync();
+            return await _context.Materias.ToListAsync();
         }
 
-        // GET api/categoria/5
+        // GET api/materias/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<Categoria>> GetCategoria(int id)
+        public async Task<ActionResult<Materia>> GetMateria(int id)
         {
-            var categoria = await _context.Categorias.FindAsync(id);
+            var materia = await _context.Materias.FindAsync(id);
 
-            if (categoria == null)
+            if (materia == null)
                 return NotFound();
             
-            return categoria;
+            return materia;
         }
 
-        // GET api/categoria/5/productos
-        [HttpGet("{id}/productos")]
-        public async Task<ActionResult<IEnumerable<Producto>>> GetProductosPorCategoria(int id)
+        // GET api/materias/5/alumnos
+        [HttpGet("{id}/alumnos")]
+        public async Task<ActionResult<IEnumerable<Alumno>>> GetAlumnosPorMateria(int id)
         {
-            var categoria = await _context.Categorias.FindAsync(id);
-            if (categoria == null)
+            var materia = await _context.Materias.FindAsync(id);
+            if (materia == null)
                 return NotFound();
 
-            var productos = await _context.Producto
-                .Where(p => p.CategoriaId == id)
-                .Include(p => p.Categoria)
+            var alumnos = await _context.Alumnos
+                .Where(a => a.MateriaId == id)
+                .Include(a => a.Materia)
                 .ToListAsync();
 
-            return productos;
+            return alumnos;
         }
 
-        // POST api/categoria
+        // POST api/materias
         [HttpPost]
-        public async Task<ActionResult<Categoria>> PostCategoria(Categoria categoria)
+        public async Task<ActionResult<Materia>> PostMateria(Materia materia)
         {
-            _context.Categorias.Add(categoria);
+            _context.Materias.Add(materia);
             await _context.SaveChangesAsync();
-            return CreatedAtAction(nameof(GetCategoria), new { id = categoria.Id }, categoria);
+            return CreatedAtAction(nameof(GetMateria), new { id = materia.Id }, materia);
         }
 
-        // PUT api/categoria/5
+        // PUT api/materias/5
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutCategoria(int id, Categoria categoria)
+        public async Task<IActionResult> PutMateria(int id, Materia materia)
         {
-            if (id != categoria.Id)
+            if (id != materia.Id)
                 return BadRequest();
 
-            _context.Entry(categoria).State = EntityState.Modified;
+            _context.Entry(materia).State = EntityState.Modified;
 
             try
             {
@@ -75,7 +75,7 @@ namespace ProductosAPI.Controllers
             }
             catch (DbUpdateConcurrencyException)
             {
-                if (!_context.Categorias.Any(e => e.Id == id))
+                if (!_context.Materias.Any(e => e.Id == id))
                     return NotFound();
                 else
                     throw;
@@ -83,20 +83,20 @@ namespace ProductosAPI.Controllers
             return NoContent();
         }
 
-        // DELETE api/categoria/5
+        // DELETE api/materias/5
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteCategoria(int id)
+        public async Task<IActionResult> DeleteMateria(int id)
         {
-            var categoria = await _context.Categorias.FindAsync(id);
-            if (categoria == null)
+            var materia = await _context.Materias.FindAsync(id);
+            if (materia == null)
                 return NotFound();
 
-            // Verificar si hay productos asociados a esta categoría
-            var productosAsociados = await _context.Producto.AnyAsync(p => p.CategoriaId == id);
-            if (productosAsociados)
-                return BadRequest("No se puede eliminar la categoría porque tiene productos asociados");
+            // Verificar si hay alumnos asociados a esta materia
+            var alumnosAsociados = await _context.Alumnos.AnyAsync(a => a.MateriaId == id);
+            if (alumnosAsociados)
+                return BadRequest("No se puede eliminar la materia porque tiene alumnos inscritos");
 
-            _context.Categorias.Remove(categoria);
+            _context.Materias.Remove(materia);
             await _context.SaveChangesAsync();
 
             return NoContent();
